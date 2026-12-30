@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atlas Bumi - Tambah Lokasi</title>
+</head>
+<body>
+  <header>
+    <h1>Atlas Bumi</h1>
+    <p>Formulir penambahan atau pembaruan data lokasi.</p>
+    <nav aria-label="Navigasi Utama">
+      <ul>
+        <li><a href="index.html">Daftar Lokasi</a></li>
+        <li><a href="tambah.html">Tambah Lokasi</a></li>
+        <li><a href="detail.html">Contoh Detail Lokasi</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section aria-labelledby="judul-form">
+      <h2 id="judul-form">Form Tambah / Edit Lokasi</h2>
+      <form action="index.html" method="get">
+        <p>
+          <label for="nama-lokasi">Nama Lokasi:</label><br>
+          <input type="text" id="nama-lokasi" name="nama" placeholder="Contoh: Gunung Bromo" required>
+        </p>
+
+        <p>
+          <label for="negara-lokasi">Negara / Provinsi:</label><br>
+          <input type="text" id="negara-lokasi" name="wilayah" placeholder="Contoh: Indonesia, Jawa Timur" required>
+        </p>
+
+        <p>
+          <label for="kategori-lokasi">Kategori:</label><br>
+          <select id="kategori-lokasi" name="kategori" required>
+            <option value="">-- Pilih Kategori --</option>
+            <option value="pegunungan">Pegunungan</option>
+            <option value="bahari">Bahari / Pantai</option>
+            <option value="sejarah">Sejarah &amp; Budaya</option>
+            <option value="hutan">Hutan &amp; Taman Nasional</option>
+            <option value="kota">Perkotaan</option>
+          </select>
+        </p>
+
+        <p>
+          <label for="latitude">Latitude:</label><br>
+          <input type="number" step="any" id="latitude" name="latitude" placeholder="Contoh: -7.9425" required>
+        </p>
+
+        <p>
+          <label for="longitude">Longitude:</label><br>
+          <input type="number" step="any" id="longitude" name="longitude" placeholder="Contoh: 112.9530" required>
+        </p>
+
+        <p>
+          <label for="url-gambar">URL Gambar:</label><br>
+          <input type="url" id="url-gambar" name="gambar" placeholder="https://contoh.com/gambar.jpg">
+        </p>
+
+        <p>
+          <label for="deskripsi-lokasi">Deskripsi Lokasi:</label><br>
+          <textarea id="deskripsi-lokasi" name="deskripsi" rows="5" cols="40" placeholder="Tuliskan informasi singkat mengenai lokasi ini..." required></textarea>
+        </p>
+
+        <p>
+          <button type="submit">Simpan Lokasi</button>
+          <button type="reset">Reset Form</button>
+          <a href="index.html">Batal</a>
+        </p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Atlas Bumi. Proyek Perkuliahan Pemrograman Web.</p>
+  </footer>
+</body>
+</html>

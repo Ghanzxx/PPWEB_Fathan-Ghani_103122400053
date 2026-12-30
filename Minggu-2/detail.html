@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atlas Bumi - Detail Lokasi</title>
+</head>
+<body>
+  <header>
+    <h1>Atlas Bumi</h1>
+    <p>Informasi lengkap lokasi terpilih.</p>
+    <nav aria-label="Navigasi Utama">
+      <ul>
+        <li><a href="index.html">Daftar Lokasi</a></li>
+        <li><a href="tambah.html">Tambah Lokasi</a></li>
+        <li><a href="detail.html">Contoh Detail Lokasi</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <article aria-labelledby="judul-detail">
+      <h2 id="judul-detail">Gunung Bromo</h2>
+
+      <figure>
+        <img 
+          src="https://via.placeholder.com/600x350?text=Gunung+Bromo" 
+          alt="Pemandangan matahari terbit di atas Gunung Bromo dan lautan pasir Tengger" 
+          width="600" 
+          height="350">
+        <figcaption>Foto: Kawasan kaldera Gunung Bromo saat matahari terbit.</figcaption>
+      </figure>
+
+      <section aria-labelledby="judul-deskripsi">
+        <h3 id="judul-deskripsi">Deskripsi</h3>
+        <p>
+          Gunung Bromo adalah sebuah gunung berapi aktif di Jawa Timur, Indonesia. 
+          Gunung ini memiliki ketinggian 2.329 meter di atas permukaan laut dan berada 
+          dalam kawasan Taman Nasional Bromo Tengger Semeru. Destinasi ini terkenal dengan 
+          pemandangan matahari terbit serta hamparan lautan pasir vulkanik yang luas.
+        </p>
+      </section>
+
+      <section aria-labelledby="judul-info">
+        <h3 id="judul-info">Informasi Teknis</h3>
+        <table border="1" cellpadding="8" cellspacing="0">
+          <tbody>
+            <tr>
+              <th scope="row">Wilayah</th>
+              <td>Indonesia, Jawa Timur</td>
+            </tr>
+            <tr>
+              <th scope="row">Kategori</th>
+              <td>Pegunungan</td>
+            </tr>
+            <tr>
+              <th scope="row">Koordinat</th>
+              <td>-7.9425, 112.9530</td>
+            </tr>
+            <tr>
+              <th scope="row">Ketinggian</th>
+              <td>2.329 mdpl</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <p>
+        <a href="tambah.html?edit=1">Edit Data Lokasi</a> | 
+        <a href="index.html">Kembali ke Daftar Lokasi</a>
+      </p>
+    </article>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Atlas Bumi. Proyek Perkuliahan Pemrograman Web.</p>
+  </footer>
+</body>
+</html>

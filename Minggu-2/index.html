@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atlas Bumi - Daftar Lokasi</title>
+</head>
+<body>
+  <header>
+    <h1>Atlas Bumi</h1>
+    <p>Aplikasi katalog dan pemetaan lokasi geografis serta destinasi wisata.</p>
+    <nav aria-label="Navigasi Utama">
+      <ul>
+        <li><a href="index.html">Daftar Lokasi</a></li>
+        <li><a href="tambah.html">Tambah Lokasi</a></li>
+        <li><a href="detail.html">Contoh Detail Lokasi</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section aria-labelledby="judul-ringkasan">
+      <h2 id="judul-ringkasan">Ringkasan Data</h2>
+      <article>
+        <h3>Total Lokasi Tercatat</h3>
+        <p><strong>3</strong> lokasi di seluruh Indonesia.</p>
+      </article>
+      <article>
+        <h3>Kategori Terbanyak</h3>
+        <p><strong>Pegunungan</strong> (2 lokasi).</p>
+      </article>
+    </section>
+
+    <section aria-labelledby="judul-daftar">
+      <h2 id="judul-daftar">Daftar Lokasi</h2>
+      <table border="1" cellpadding="8" cellspacing="0">
+        <caption>Tabel Data Lokasi Atlas Bumi</caption>
+        <thead>
+          <tr>
+            <th scope="col">No</th>
+            <th scope="col">Foto</th>
+            <th scope="col">Nama Lokasi</th>
+            <th scope="col">Negara / Provinsi</th>
+            <th scope="col">Kategori</th>
+            <th scope="col">Koordinat</th>
+            <th scope="col">Aksi</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>
+              <img 
+                src="https://via.placeholder.com/120x80?text=Bromo" 
+                alt="Pemandangan kawah Gunung Bromo di pagi hari dengan kabut tipis" 
+                width="120" 
+                height="80">
+            </td>
+            <td>Gunung Bromo</td>
+            <td>Indonesia, Jawa Timur</td>
+            <td>Pegunungan</td>
+            <td>-7.9425, 112.9530</td>
+            <td>
+              <a href="detail.html?id=1">Detail</a> |
+              <a href="tambah.html?edit=1">Edit</a>
+            </td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>
+              <img 
+                src="https://via.placeholder.com/120x80?text=Raja+Ampat" 
+                alt="Gugusan pulau karst hijau di perairan biru Raja Ampat" 
+                width="120" 
+                height="80">
+            </td>
+            <td>Raja Ampat</td>
+            <td>Indonesia, Papua Barat Daya</td>
+            <td>Bahari</td>
+            <td>-0.2346, 130.5079</td>
+            <td>
+              <a href="detail.html?id=2">Detail</a> |
+              <a href="tambah.html?edit=2">Edit</a>
+            </td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>
+              <img 
+                src="https://via.placeholder.com/120x80?text=Rinjani" 
+                alt="Puncak Gunung Rinjani dengan latar belakang Danau Segara Anak" 
+                width="120" 
+                height="80">
+            </td>
+            <td>Gunung Rinjani</td>
+            <td>Indonesia, Nusa Tenggara Barat</td>
+            <td>Pegunungan</td>
+            <td>-8.4113, 116.4573</td>
+            <td>
+              <a href="detail.html?id=3">Detail</a> |
+              <a href="tambah.html?edit=3">Edit</a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p><a href="tambah.html">+ Tambah Lokasi Baru</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Atlas Bumi. Proyek Perkuliahan Pemrograman Web.</p>
+  </footer>
+</body>
+</html>
