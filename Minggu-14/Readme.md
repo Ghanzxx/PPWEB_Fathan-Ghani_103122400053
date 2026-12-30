@@ -37,3 +37,26 @@ Semua file konfigurasi deploy sudah siap di folder `Minggu-14/atlas-bumi`:
    - Environment Variables: `VITE_API_URL` = URL backend Vercel Anda (tanpa `/` di akhir).
 4. **Sambungkan CORS**:
    - Set `FRONTEND_URL` di Vercel Backend menjadi URL frontend Vercel Anda (tanpa `/` di akhir), lalu **Redeploy** backend.
+
+### Kendala Nyata yang Ditemui & Diagnosis
+- **Kategori akar penyebab:** *Karakteristik Platform & Build Configuration* (Vercel Serverless + struktur kompilasi NestJS/Prisma).
+- **Deskripsi kendala:**
+  1. Saat menyiapkan backend NestJS + Prisma 7 untuk dijalankan di Vercel Serverless, ditemukan bahwa penggunaan konfigurasi `vercel.json` versi lama (properti `"builds"` dengan `@vercel/node`) menyebabkan Vercel **melewati perintah `buildCommand`** (`npm run build`). Akibatnya, `prisma generate && nest build` tidak dijalankan terlebih dahulu sehingga modul hasil kompilasi tidak tersedia dan decorator metadata NestJS (`emitDecoratorMetadata`) berisiko gagal saat Dependency Injection.
+  2. Selain itu, karena file `prisma.config.ts` berada di root folder backend sejajar dengan `src/`, hasil kompilasi `nest build` / `tsc` masuk ke **`dist/src/main.js`** dan **`dist/src/app.module.js`**, bukan langsung `dist/main.js` seperti default `start:prod` di `package.json` Pekan 11.
+- **Cara diagnosis & penyelesaian:**
+  - Mengecek langsung struktur hasil kompilasi folder `dist/` setelah menjalankan `tsc` → ditemukan path sebenarnya `dist/src/app.module.js`.
+  - Mengubah `package.json`: `"build": "prisma generate && nest build"`, `"postinstall": "prisma generate"`, dan `"start:prod": "node dist/src/main"`.
+  - Mengganti konfigurasi `vercel.json` menjadi skema modern (`buildCommand`, `functions.api/index.js.includeFiles: "dist/**"`, dan `rewrites` ke `/api/index`).
+  - Membuat entrypoint `api/index.js` yang meng-cache instance NestJS (`initPromise`) agar *warm invocation* tidak menginisialisasi ulang aplikasi, serta mereset `initPromise = null` bila terjadi kegagalan *cold start* agar request berikutnya dapat mencoba ulang.
+  - Menambahkan endpoint health check `GET /` di `src/app.controller.ts` sehingga status hidup backend mudah diverifikasi.
+
+### Verifikasi Teknis Sebelum Deploy
+- Kompilasi TypeScript backend (`tsc`) sukses tanpa error menghasilkan `dist/src/app.module.js` dan `dist/src/app.controller.js`.
+- Modul serverless `require('./api/index.js')` tervalidasi mengekspor fungsi handler (`typeof handler === 'function'`).
+- Pengujian keamanan AI (`node test-ai-security.mjs`) lulus **6/6** (prompt injection raw & JSON dinetralkan, validasi DTO, error `503` saat API key kosong, error `502` tanpa kebocoran key saat key invalid).
+- Pemeriksaan sintaks seluruh file JS/JSX frontend (`esbuild`) lulus tanpa error maupun warning.
+
+### Potensi Titik Rawan Paling Berisiko Gagal di Production
+1. **Salah memilih URL Neon (`Direct` vs `Pooled`):** Menggunakan URL *direct* di runtime Vercel serverless berisiko memicu batas maksimum koneksi saat traffic meningkat atau banyak instance menyala bersamaan; sebaliknya, memakai URL *pooled* saat `prisma migrate deploy` dapat memicu error *advisory lock*.
+2. **Ketidaksinkronan `FRONTEND_URL` / `VITE_API_URL` & lupa Redeploy:** Satu karakter salah (mis. trailing slash `/` atau lupa *redeploy* Vercel setelah mengubah Environment Variable) langsung menyebabkan seluruh panggilan API terblokir CORS.
+3. **Dependensi native `bcrypt` pada lingkungan serverless Linux:** Karena `bcrypt` menggunakan binding native/prebuilt binary, perbedaan arsitektur atau versi Node.js antara lokal (Windows) dan Vercel (Linux) dapat memicu error saat runtime. Alternatif mitigasinya adalah beralih ke `bcryptjs` (pure JavaScript) bila terjadi error native module.
