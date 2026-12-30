@@ -1,0 +1,33 @@
+@baseUrl = http://localhost:3000
+
+### GET semua lokasi
+GET {{baseUrl}}/lokasi
+
+### GET satu lokasi
+GET {{baseUrl}}/lokasi/1
+
+### POST lokasi baru
+POST {{baseUrl}}/lokasi
+Content-Type: application/json
+
+{
+  "nama": "Kawah Ijen",
+  "wilayah": "Indonesia, Jawa Timur",
+  "kategori": "Pegunungan",
+  "latitude": -8.058,
+  "longitude": 114.242,
+  "deskripsi": "Danau kawah asam dengan fenomena api biru.",
+  "isFavorit": false
+}
+
+### PATCH ubah lokasi
+PATCH {{baseUrl}}/lokasi/1
+Content-Type: application/json
+
+{
+  "isFavorit": false,
+  "deskripsi": "Diperbarui melalui REST Client."
+}
+
+### DELETE hapus lokasi
+DELETE {{baseUrl}}/lokasi/2
