@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atlas Bumi - Tambah Lokasi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>Atlas Bumi</h1>
+    <p class="site-tagline">Formulir penambahan atau pembaruan data lokasi.</p>
+    <nav class="main-nav" aria-label="Navigasi Utama">
+      <ul>
+        <li><a href="index.html">Daftar Lokasi</a></li>
+        <li><a href="tambah.html">Tambah Lokasi</a></li>
+        <li><a href="detail.html">Contoh Detail Lokasi</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="panel" aria-labelledby="judul-form">
+      <h2 id="judul-form">Form Tambah / Edit Lokasi</h2>
+      <form action="index.html" method="get">
+        <div class="form-group">
+          <label for="nama-lokasi">Nama Lokasi:</label>
+          <input type="text" id="nama-lokasi" name="nama" placeholder="Contoh: Gunung Bromo" required>
+        </div>
+
+        <div class="form-group">
+          <label for="negara-lokasi">Negara / Provinsi:</label>
+          <input type="text" id="negara-lokasi" name="wilayah" placeholder="Contoh: Indonesia, Jawa Timur" required>
+        </div>
+
+        <div class="form-group">
+          <label for="kategori-lokasi">Kategori:</label>
+          <select id="kategori-lokasi" name="kategori" required>
+            <option value="">-- Pilih Kategori --</option>
+            <option value="pegunungan">Pegunungan</option>
+            <option value="bahari">Bahari / Pantai</option>
+            <option value="sejarah">Sejarah &amp; Budaya</option>
+            <option value="hutan">Hutan &amp; Taman Nasional</option>
+            <option value="kota">Perkotaan</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="latitude">Latitude:</label>
+          <input type="number" step="any" id="latitude" name="latitude" placeholder="Contoh: -7.9425" required>
+        </div>
+
+        <div class="form-group">
+          <label for="longitude">Longitude:</label>
+          <input type="number" step="any" id="longitude" name="longitude" placeholder="Contoh: 112.9530" required>
+        </div>
+
+        <div class="form-group">
+          <label for="url-gambar">URL Gambar:</label>
+          <input type="url" id="url-gambar" name="gambar" placeholder="https://contoh.com/gambar.jpg">
+        </div>
+
+        <div class="form-group">
+          <label for="deskripsi-lokasi">Deskripsi Lokasi:</label>
+          <textarea id="deskripsi-lokasi" name="deskripsi" rows="5" cols="40" placeholder="Tuliskan informasi singkat mengenai lokasi ini..." required></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn-primary" type="submit">Simpan Lokasi</button>
+          <button class="btn-secondary" type="reset">Reset Form</button>
+          <a class="cancel-link" href="index.html">Batal</a>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Atlas Bumi. Proyek Perkuliahan Pemrograman Web.</p>
+  </footer>
+</body>
+</html>
