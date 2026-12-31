@@ -6,6 +6,19 @@ Hasil screenshot ada di minggu 14/atlas-bumi/frontend/docs/screenshots
 
 ## Deploy Atlas Bumi (Neon + Vercel)
 
+
+-----Hasil run website baru-----
+
+https://github.com/Ghanzxx/103122400053_Fathan-Ghani_PPWEB_Atlas-Bumi.git
+
+dibuat dikarenakan untuk mengatasi error sebelumnya yang ada di minggu ini
+
+
+
+
+
+
+
 Semua file konfigurasi deploy sudah siap di folder `Minggu-14/atlas-bumi`:
 
 - **Backend (`Minggu-14/atlas-bumi/backend`)**:
