@@ -2,7 +2,8 @@ Tugas 14
 
 Fathan Ghani 103122400053
 
-Hasil screenshot ada di minggu 14/atlas-bumi/frontend/docs/screenshots
+Hasil screenshot ada di minggu 14
+
 
 ## Deploy Atlas Bumi (Neon + Vercel)
 
